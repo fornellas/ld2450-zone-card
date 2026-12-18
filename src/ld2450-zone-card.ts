@@ -411,9 +411,8 @@ export class Ld2450ZoneCard extends LitElement {
   private _renderEmpty() {
     return html`
       <p class="empty">
-        No LD2450 polygon zones found. The ESPHome device needs firmware with
-        <a href="https://github.com/esphome/esphome/pull/20154" target="_blank" rel="noreferrer">polygon zones</a>
-        and at least one zone under <code>text: - platform: ld2450</code>.
+        No LD2450 polygon zones found. The ESPHome device needs ESPHome 2026.12 or later, and at least one zone under
+        <code>text: - platform: ld2450</code>.
       </p>
     `;
   }

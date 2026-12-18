@@ -3,10 +3,7 @@
 A Home Assistant dashboard card to draw polygon zones for [ESPHome](https://esphome.io/) LD2450 radars. Zones are
 evaluated on the device.
 
-> Requires ESPHome 2026.11 or later (beta or final), for the polygon zones
-> ([esphome/esphome#20154](https://github.com/esphome/esphome/pull/20154)) and the target `xy` text sensors
-> ([esphome/esphome#21416](https://github.com/esphome/esphome/pull/21416)). **Fast updates** also need
-> [esphome/esphome#22285](https://github.com/esphome/esphome/pull/22285), which isn't merged yet.
+> Requires ESPHome 2026.12 or later.
 
 <img src="https://raw.githubusercontent.com/fornellas/ld2450-zone-card/main/docs/screenshot.png" alt="The card editing an occupied zone, with the floor plan, the radar and a target" width="400">
 
@@ -121,12 +118,11 @@ text_sensor:
       xy:
         name: Target-3 XY
 
-# Optional, for Fast updates. It needs esphome/esphome#22285, which isn't merged yet: until it is, ESPHome fails
-# to compile this block, so leave it out, or build ESPHome from that pull request. Pressing this button makes the xy
-# text sensors publish every position the radar reports (up to 10 per second) for the next 10 seconds, ignoring their
-# filters. The card presses it every 3 seconds while it's visible and its Fast updates switch is on, for a smooth map
-# and a trail with every position. When no card is open, the filters apply again by themselves, so Home Assistant only
-# gets the extra updates while someone looks. Keep its default icon, so the card finds it.
+# Optional, for Fast updates. Pressing this button makes the xy text sensors publish every position the radar reports
+# (up to 10 per second) for the next 10 seconds, ignoring their filters. The card presses it every 3 seconds while it's
+# visible and its Fast updates switch is on, for a smooth map and a trail with every position. When no card is open,
+# the filters apply again by themselves, so Home Assistant only gets the extra updates while someone looks. Keep its
+# default icon, so the card finds it.
 button:
   - platform: ld2450
     ld2450_id: ld2450_radar
